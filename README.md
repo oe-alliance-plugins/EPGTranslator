@@ -19,6 +19,8 @@ Translates the EPG texts of your receiver with Google Translate or DeepL, direct
 - Free text input for a translation
 - Translated Now/Next titles in the infobar, for all skins
 - Cache for the translated events, the next ones are translated in advance
+- Events that are already in the destination language are recognised by their channel and not sent to a translation service
+- DeepL (with your own API key) before Google, or only if Google does not work
 
 Package: `enigma2-plugin-extensions-epgtranslator`
 
