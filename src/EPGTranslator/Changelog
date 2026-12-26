@@ -125,3 +125,6 @@ Fixes, mostly to fix the display of Arabic translations.
    the order red, green, yellow and blue.
 
  o The infobar asks for its translated titles only once per update.
+
+ o Infobar: after zapping, the events of the previous channel were taken
+   for those of the new one.

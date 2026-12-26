@@ -2,7 +2,7 @@
 from os import stat
 from time import localtime, strftime, time
 
-from enigma import eEPGCache, eServiceReference, iPlayableService, iServiceInformation
+from enigma import eEPGCache, iPlayableService
 
 from ServiceReference import ServiceReference
 from Components.ActionMap import HelpableActionMap
@@ -19,6 +19,7 @@ from Screens.Setup import Setup
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import PLUGINPATH, PluginLanguageDomain, _, __version__
+from .infobar import infoBarTranslation
 from .plugin import LANGUAGES
 from .Skin import TranslatorSkin
 from .translator import EpgItem, translator
@@ -115,10 +116,8 @@ class TranslatorMain(Screen, HelpableScreen):
 		self.setServiceTitle()
 		self.getEPG()
 
-	def My_Sref(self):  # The reference of the current service, an invalid one if there is none.
-		service = self.session.nav.getCurrentService()
-		info = service and service.info()
-		return eServiceReference(info and info.getInfoString(iServiceInformation.sServiceref) or "")
+	def My_Sref(self):
+		return infoBarTranslation.getCurrentReference(self.session.nav)
 
 	def setServiceTitle(self):
 		name = ServiceReference(self.My_Sref()).getServiceName()

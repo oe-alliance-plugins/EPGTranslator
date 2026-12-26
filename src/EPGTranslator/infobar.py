@@ -4,7 +4,7 @@ from time import monotonic, time
 from traceback import print_exc
 from weakref import WeakSet
 
-from enigma import eEPGCache, eServiceReference, eTimer
+from enigma import eEPGCache, eServiceReference, eTimer, iServiceInformation
 
 from ServiceReference import ServiceReference
 from Components.config import config
@@ -76,10 +76,10 @@ class InfoBarTranslation:
 		from .translator import translator  # Not loaded while the setting is switched off.
 		result = None
 		self.navigation = eventInfo.navcore
-		ref = getattr(eventInfo, "_EventInfo__service", None)  # Set if it is not the current service.
-		if not isinstance(ref, eServiceReference):
-			ref = self.navigation.getCurrentlyPlayingServiceReference()
-		if ref and event.getEventId() and event.getEventName():
+		if event.getEventId() and event.getEventName():
+			ref = getattr(eventInfo, "_EventInfo__service", None)  # Set if it is not the current service.
+			if not isinstance(ref, eServiceReference):
+				ref = self.getCurrentReference(self.navigation)
 			dest = config.plugins.translator.destination.value
 			name = ServiceReference(ref).getServiceName()
 			uref = translator.makeUref(event.getEventId(), name, dest)
@@ -87,6 +87,13 @@ class InfoBarTranslation:
 			if result is None and monotonic() >= self.pauseEnd:
 				self.addEvent(translator, uref, name, dest, event)
 		return result
+
+	# The reference of the current service, an invalid one if there is none. While zapping the navigation has the reference of the
+	# new service already, but EventInfo still returns the events of the previous one. So ask the service itself, as EventInfo.
+	def getCurrentReference(self, navigation):
+		service = navigation.getCurrentService()
+		info = service and service.info()
+		return eServiceReference(info and info.getInfoString(iServiceInformation.sServiceref) or "")
 
 	# Collect the events to translate until the timer ends.
 	def addEvent(self, translator, uref, name, dest, event):
@@ -117,8 +124,8 @@ class InfoBarTranslation:
 		from .translator import EpgItem, translator
 		events = []
 		count = config.plugins.translator.prefetch.value
-		service = self.navigation.getCurrentlyPlayingServiceReference()
-		if service and count and not translator.text.services.isGoogleRefusing() and ServiceReference(service).getServiceName() == name:
+		service = self.getCurrentReference(self.navigation)
+		if count and not translator.text.services.isGoogleRefusing() and ServiceReference(service).getServiceName() == name:
 			items = eEPGCache.getInstance().lookupEvent([EpgItem.OPTIONS, (service.toCompareString(), 0, int(time()), 1440)]) or []
 			events = [translator.getEvent(x, name, dest) for x in items[:count + 2]]  # 2: now and next.
 		return [x for x in events if x and x[0] not in known]
