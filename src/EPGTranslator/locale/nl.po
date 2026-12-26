@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:13+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2021-03-02 11:48+0100\n"
 "Last-Translator: Rob van der Does <RobvanderDoes@Gmail.com>\n"
 "Language-Team: none\n"
@@ -17,6 +17,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 2.4.2\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr ""
+
+msgid "...unable to translate"
+msgstr ""
+
+msgid "About EPG Translator"
+msgstr ""
 
 msgid "Access plugin setup"
 msgstr ""
@@ -41,10 +51,17 @@ msgstr "Dit is de taal waarin de brontaal zal worden vertaald."
 msgid "Arabic"
 msgstr ""
 
+#, python-format
+msgid "Authors: %s"
+msgstr ""
+
 msgid "Azerbaijani"
 msgstr ""
 
 msgid "Basque"
+msgstr ""
+
+msgid "Before Google"
 msgstr ""
 
 msgid "Belarusian"
@@ -68,10 +85,24 @@ msgstr ""
 msgid "Cebuano"
 msgstr ""
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr ""
+
 msgid "Clear cache"
 msgstr "Maak cache leeg"
 
+msgid "Close"
+msgstr ""
+
 msgid "Close plugin"
+msgstr ""
+
+msgid "Close the screen"
+msgstr ""
+
+#, python-format
+msgid "Contributors: %s"
 msgstr ""
 
 msgid "Croatian"
@@ -108,9 +139,6 @@ msgid "EPG Translator Setup"
 msgstr ""
 
 msgid "EPG Translator Setup - "
-msgstr ""
-
-msgid "EPG Translator version: "
 msgstr ""
 
 msgid "English"
@@ -185,6 +213,10 @@ msgstr ""
 msgid "Latvian"
 msgstr ""
 
+#, python-format
+msgid "License: %s, source code: %s"
+msgstr ""
+
 msgid "Lithuanian"
 msgstr ""
 
@@ -213,6 +245,12 @@ msgid "Number of the following programs that are translated together with the cu
 msgstr ""
 
 msgid "On-line translation"
+msgstr ""
+
+msgid "Only if Google does not work"
+msgstr ""
+
+msgid "Only with a DeepL API key. Before Google: the better translation, but the number of characters per month is limited. Only if Google does not work: saves these characters."
 msgstr ""
 
 msgid "Original"
@@ -332,8 +370,16 @@ msgstr ""
 msgid "Translation error"
 msgstr "Vertaal tekst"
 
+#, python-format
+msgid "Translation services: %s"
+msgstr ""
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
 msgstr "Vertalingen worden opgeslagen om onnodig hervertalen te vermijden. Dit is het aantal uren dat de vertaling zal worden bewaard. Kies '0' om het geheugen op te schonen als het programma is afgelopen."
+
+#, python-format
+msgid "Translations in the cache: %d"
+msgstr ""
 
 msgid "Turkish"
 msgstr ""
@@ -345,6 +391,9 @@ msgid "Unknown title"
 msgstr ""
 
 msgid "Urdu"
+msgstr ""
+
+msgid "Use DeepL:"
 msgstr ""
 
 msgid "Vietnamese"

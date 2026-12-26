@@ -102,3 +102,29 @@ Fixes, mostly to fix the display of Arabic translations.
 
   o Without the source text the translation was cut off in the middle of
     the main screen.
+
+3.05-release
+
+ o Programmes that are already in the destination language are no longer
+   sent to a translation service. The plugin remembers the language of
+   each channel, as the services report it. Press Red (or Text in an
+   EventView) to translate such a programme nevertheless.
+
+ o New setting: use DeepL before Google, or only if Google does not work.
+
+ o If the DeepL characters of the month are used up, the next programmes
+   are still translated in advance (by Google).
+
+ o Only the settings and the menu entries are loaded when Enigma2 starts,
+   the screens and the translator when they are used.
+
+ o New information screen (Green or Info in the main screen) with the keys,
+   the translation services in use, the caches and the contributors.
+
+ o New plugin picture. The colour keys of the main screen are shown in
+   the order red, green, yellow and blue.
+
+ o The infobar asks for its translated titles only once per update.
+
+ o Infobar: after zapping, the events of the previous channel were taken
+   for those of the new one.

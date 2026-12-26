@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:13+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2025-07-09 17:02+0300\n"
 "Last-Translator: Orlandox\n"
 "Language-Team: Orlandox\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.6\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr ""
+
+msgid "...unable to translate"
+msgstr ""
+
+msgid "About EPG Translator"
+msgstr ""
 
 msgid "Access plugin setup"
 msgstr "Mene lisäosan asetuksiin"
@@ -38,11 +48,18 @@ msgstr "Vaihtoehtoinen kieli, jolle lähdeteksti voidaan kääntää."
 msgid "Arabic"
 msgstr "Arabia"
 
+#, python-format
+msgid "Authors: %s"
+msgstr ""
+
 msgid "Azerbaijani"
 msgstr "Azerbaidžani"
 
 msgid "Basque"
 msgstr "Baski"
+
+msgid "Before Google"
+msgstr ""
 
 msgid "Belarusian"
 msgstr "Valkovenäjä"
@@ -65,11 +82,25 @@ msgstr "Katalaani"
 msgid "Cebuano"
 msgstr "Cebuano"
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr ""
+
 msgid "Clear cache"
 msgstr "Tyhjennä välimuisti"
 
+msgid "Close"
+msgstr ""
+
 msgid "Close plugin"
 msgstr "Sulje lisäosa"
+
+msgid "Close the screen"
+msgstr ""
+
+#, python-format
+msgid "Contributors: %s"
+msgstr ""
 
 msgid "Croatian"
 msgstr "Kroatia"
@@ -106,9 +137,6 @@ msgstr "EPG:n kielenkääntäjän asetukset"
 
 msgid "EPG Translator Setup - "
 msgstr "EPG:n kielenkääntäjän asetukset - "
-
-msgid "EPG Translator version: "
-msgstr "EPG:n kielenkääntäjän versio: "
 
 msgid "English"
 msgstr "Englanti"
@@ -182,6 +210,10 @@ msgstr "Jaava"
 msgid "Latvian"
 msgstr "Latvia"
 
+#, python-format
+msgid "License: %s, source code: %s"
+msgstr ""
+
 msgid "Lithuanian"
 msgstr "Liettua"
 
@@ -211,6 +243,12 @@ msgstr ""
 
 msgid "On-line translation"
 msgstr "Online-käännös"
+
+msgid "Only if Google does not work"
+msgstr ""
+
+msgid "Only with a DeepL API key. Before Google: the better translation, but the number of characters per month is limited. Only if Google does not work: saves these characters."
+msgstr ""
 
 msgid "Original"
 msgstr "Alkuperäinen"
@@ -323,8 +361,16 @@ msgstr ""
 msgid "Translation error"
 msgstr "Käännösvirhe"
 
+#, python-format
+msgid "Translation services: %s"
+msgstr ""
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
 msgstr "Käännökset tallennetaan välimuistiin tarpeettoman uudelleenkääntämisen välttämiseksi. Tämä on tuntimäärä, jonka käännös säilyy välimuistissa ennen poistamista. Valitse '0', jos haluat käännöksen poistuvan välimuistista ohjelman loputtua."
+
+#, python-format
+msgid "Translations in the cache: %d"
+msgstr ""
 
 msgid "Turkish"
 msgstr "Turkki"
@@ -337,6 +383,9 @@ msgstr ""
 
 msgid "Urdu"
 msgstr "Urdu"
+
+msgid "Use DeepL:"
+msgstr ""
 
 msgid "Vietnamese"
 msgstr "Vietnam"

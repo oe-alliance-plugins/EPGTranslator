@@ -19,6 +19,8 @@ Translates the EPG texts of your receiver with Google Translate or DeepL, direct
 - Free text input for a translation
 - Translated Now/Next titles in the infobar, for all skins
 - Cache for the translated events, the next ones are translated in advance
+- Events that are already in the destination language are recognised by their channel and not sent to a translation service
+- DeepL (with your own API key) before Google, or only if Google does not work
 
 Package: `enigma2-plugin-extensions-epgtranslator`
 
@@ -80,7 +82,7 @@ Package: `enigma2-plugin-extensions-epgtranslator`
   <tr>
     <td><b>🧾 Project</b></td>
     <td>
-      <a href="LICENSE.txt"><img alt="License GPLv3" src="https://img.shields.io/badge/License-GPLv3-blue.svg"></a>
+      <a href="LICENSE.txt"><img alt="License GPLv2" src="https://img.shields.io/badge/License-GPLv2-blue.svg"></a>
       <img alt="Platform Enigma2" src="https://img.shields.io/badge/Platform-Enigma2-orange.svg">
       <a href="https://python.org"><img alt="Python 3" src="https://img.shields.io/badge/Python-3.x-darkviolet.svg?style=flat"></a>
     </td>
@@ -91,13 +93,9 @@ Package: `enigma2-plugin-extensions-epgtranslator`
 
 ---
 
-### 📜 License Information [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+### 📜 License Information [![License: GPL v2](https://img.shields.io/badge/License-GPLv2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
-This is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation
-
-This plugin is released under GPLv3. See [LICENSE](https://www.gnu.org/licenses/gpl-3.0.html#license-text) for full details.
-
-<img width="120" height="58" alt="GPLv3_Logo svg" src="https://github.com/user-attachments/assets/67d32b0a-2a44-4fa9-a972-202daf28808e" />
+This plugin is released under the GNU General Public License, version 2, with the amendments in [src/EPGTranslator/LICENSE](src/EPGTranslator/LICENSE). See [LICENSE.txt](LICENSE.txt) for the text of the license.
 
 ---
 

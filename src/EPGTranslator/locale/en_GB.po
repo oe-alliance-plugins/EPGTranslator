@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2-oe-alliance-plugins 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:13+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2017-07-04 16:35+0200\n"
 "Last-Translator: neoatomic <neoatomic@users.noreply.github.com>\n"
 "Language-Team: none\n"
@@ -19,6 +19,16 @@ msgstr ""
 "X-Poedit-Basepath: .\n"
 "X-Generator: Poedit 2.0.2\n"
 "X-Poedit-SearchPath-0: ..\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr ""
+
+msgid "...unable to translate"
+msgstr ""
+
+msgid "About EPG Translator"
+msgstr ""
 
 msgid "Access plugin setup"
 msgstr ""
@@ -41,10 +51,17 @@ msgstr ""
 msgid "Arabic"
 msgstr ""
 
+#, python-format
+msgid "Authors: %s"
+msgstr ""
+
 msgid "Azerbaijani"
 msgstr ""
 
 msgid "Basque"
+msgstr ""
+
+msgid "Before Google"
 msgstr ""
 
 msgid "Belarusian"
@@ -68,10 +85,24 @@ msgstr ""
 msgid "Cebuano"
 msgstr ""
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr ""
+
 msgid "Clear cache"
 msgstr ""
 
+msgid "Close"
+msgstr ""
+
 msgid "Close plugin"
+msgstr ""
+
+msgid "Close the screen"
+msgstr ""
+
+#, python-format
+msgid "Contributors: %s"
 msgstr ""
 
 msgid "Croatian"
@@ -108,9 +139,6 @@ msgid "EPG Translator Setup"
 msgstr ""
 
 msgid "EPG Translator Setup - "
-msgstr ""
-
-msgid "EPG Translator version: "
 msgstr ""
 
 msgid "English"
@@ -185,6 +213,10 @@ msgstr ""
 msgid "Latvian"
 msgstr ""
 
+#, python-format
+msgid "License: %s, source code: %s"
+msgstr ""
+
 msgid "Lithuanian"
 msgstr ""
 
@@ -213,6 +245,12 @@ msgid "Number of the following programs that are translated together with the cu
 msgstr ""
 
 msgid "On-line translation"
+msgstr ""
+
+msgid "Only if Google does not work"
+msgstr ""
+
+msgid "Only with a DeepL API key. Before Google: the better translation, but the number of characters per month is limited. Only if Google does not work: saves these characters."
 msgstr ""
 
 msgid "Original"
@@ -326,7 +364,15 @@ msgstr ""
 msgid "Translation error"
 msgstr ""
 
+#, python-format
+msgid "Translation services: %s"
+msgstr ""
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
+msgstr ""
+
+#, python-format
+msgid "Translations in the cache: %d"
 msgstr ""
 
 msgid "Turkish"
@@ -339,6 +385,9 @@ msgid "Unknown title"
 msgstr ""
 
 msgid "Urdu"
+msgstr ""
+
+msgid "Use DeepL:"
 msgstr ""
 
 msgid "Vietnamese"
