@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:28+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2022-11-04 08:14+0100\n"
 "Last-Translator: Massimo Pissarello <mapi68@gmail.com>\n"
 "Language-Team: Italian <>\n"
@@ -18,6 +18,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 22.08.2\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr ""
+
+msgid "...unable to translate"
+msgstr ""
+
+msgid "About EPG Translator"
+msgstr ""
 
 msgid "Access plugin setup"
 msgstr ""
@@ -41,6 +51,10 @@ msgstr "Questa è la lingua in cui verrà tradotto il testo di partenza."
 
 msgid "Arabic"
 msgstr "Arabo"
+
+#, python-format
+msgid "Authors: %s"
+msgstr ""
 
 msgid "Azerbaijani"
 msgstr "Azerbaigiano"
@@ -72,10 +86,24 @@ msgstr "Catalano"
 msgid "Cebuano"
 msgstr "Cebuano"
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr ""
+
 msgid "Clear cache"
 msgstr "Svuota la cache"
 
+msgid "Close"
+msgstr ""
+
 msgid "Close plugin"
+msgstr ""
+
+msgid "Close the screen"
+msgstr ""
+
+#, python-format
+msgid "Contributors: %s"
 msgstr ""
 
 msgid "Croatian"
@@ -112,9 +140,6 @@ msgid "EPG Translator Setup"
 msgstr ""
 
 msgid "EPG Translator Setup - "
-msgstr ""
-
-msgid "EPG Translator version: "
 msgstr ""
 
 msgid "English"
@@ -188,6 +213,10 @@ msgstr "Giavanese"
 
 msgid "Latvian"
 msgstr "Lettone"
+
+#, python-format
+msgid "License: %s, source code: %s"
+msgstr ""
 
 msgid "Lithuanian"
 msgstr "Lituano"
@@ -342,8 +371,16 @@ msgstr ""
 msgid "Translation error"
 msgstr "Traduci testo"
 
+#, python-format
+msgid "Translation services: %s"
+msgstr ""
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
 msgstr "Le traduzioni vengono memorizzate nella cache per evitare inutili ritraduzioni. Questo è il numero di ore in cui la traduzione sopravvive nella cache prima dell'eliminazione. Seleziona '0' per far scadere la voce della cache una volta completato il programma."
+
+#, python-format
+msgid "Translations in the cache: %d"
+msgstr ""
 
 msgid "Turkish"
 msgstr "Turco"

@@ -51,6 +51,8 @@ press
       Pressing Blue again unhides it.
     o Red - to refetch the EPG, and to translate the current programme
       whatever its language is
+    o Green or Info - to see the keys, the translation services in use
+      and the contributors
 
 You may also get translations in some EventView screens.  This works for
 those arrived at by pressing the Info key (or equivalent) when watching

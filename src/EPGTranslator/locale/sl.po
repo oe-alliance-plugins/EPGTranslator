@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:28+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2021-02-17 00:23+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr ""
+
+msgid "...unable to translate"
+msgstr ""
+
+msgid "About EPG Translator"
+msgstr ""
 
 msgid "Access plugin setup"
 msgstr ""
@@ -36,6 +46,10 @@ msgid "Alternative language the source text can be translated into."
 msgstr ""
 
 msgid "Arabic"
+msgstr ""
+
+#, python-format
+msgid "Authors: %s"
 msgstr ""
 
 msgid "Azerbaijani"
@@ -68,10 +82,24 @@ msgstr ""
 msgid "Cebuano"
 msgstr ""
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr ""
+
 msgid "Clear cache"
 msgstr ""
 
+msgid "Close"
+msgstr ""
+
 msgid "Close plugin"
+msgstr ""
+
+msgid "Close the screen"
+msgstr ""
+
+#, python-format
+msgid "Contributors: %s"
 msgstr ""
 
 msgid "Croatian"
@@ -108,9 +136,6 @@ msgid "EPG Translator Setup"
 msgstr ""
 
 msgid "EPG Translator Setup - "
-msgstr ""
-
-msgid "EPG Translator version: "
 msgstr ""
 
 msgid "English"
@@ -183,6 +208,10 @@ msgid "Javanese"
 msgstr ""
 
 msgid "Latvian"
+msgstr ""
+
+#, python-format
+msgid "License: %s, source code: %s"
 msgstr ""
 
 msgid "Lithuanian"
@@ -332,7 +361,15 @@ msgstr ""
 msgid "Translation error"
 msgstr ""
 
+#, python-format
+msgid "Translation services: %s"
+msgstr ""
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
+msgstr ""
+
+#, python-format
+msgid "Translations in the cache: %d"
 msgstr ""
 
 msgid "Turkish"

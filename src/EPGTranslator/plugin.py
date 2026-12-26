@@ -8,8 +8,8 @@ from Plugins.Plugin import PluginDescriptor
 from . import _
 
 # Loaded at the start of enigma2: only the settings and the menu entries. The other modules are imported when they are needed:
-# eventview.py and infobar.py extend enigma2 at its start, ui.py is loaded when the plugin is opened, and translator.py when
-# something is translated for the first time.
+# eventview.py and infobar.py extend enigma2 at its start, ui.py and about.py are loaded when their screens are opened, and
+# translator.py when something is translated for the first time.
 
 LANGUAGES = sorted([
 	("af", _("Afrikaans")), ("sq", _("Albanian")), ("ar", _("Arabic")),
@@ -68,8 +68,6 @@ def main(session, **kwargs):
 
 def Plugins(**kwargs):
 	return [
-		PluginDescriptor(name=_("EPG Translator"), description=_("Translate your EPG"), where=[PluginDescriptor.WHERE_PLUGINMENU], icon="plugin.png", fnc=main),
-		PluginDescriptor(name=_("EPG Translator"), description=_("Translate your EPG"), where=[PluginDescriptor.WHERE_EXTENSIONSMENU], fnc=main),
-		PluginDescriptor(name=_("EPG Translator"), description=_("Translate your EPG"), where=[PluginDescriptor.WHERE_EVENTINFO], fnc=main),
-		PluginDescriptor(name=_("EPG Translator"), description=_("Translate your EPG"), where=[PluginDescriptor.WHERE_AUTOSTART], fnc=autostart)
+		PluginDescriptor(name=_("EPG Translator"), description=_("Translate your EPG"), where=[PluginDescriptor.WHERE_PLUGINMENU, PluginDescriptor.WHERE_EXTENSIONSMENU, PluginDescriptor.WHERE_EVENTINFO], icon="plugin.png", fnc=main),
+		PluginDescriptor(where=[PluginDescriptor.WHERE_AUTOSTART], fnc=autostart)
 	]

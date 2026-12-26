@@ -6,9 +6,10 @@ from weakref import WeakSet
 
 from enigma import eEPGCache, eServiceReference, eTimer
 
-from Components.config import config
-from Components.Sources.EventInfo import EventInfo
 from ServiceReference import ServiceReference
+from Components.config import config
+from Components.Element import cached
+from Components.Sources.EventInfo import EventInfo
 
 
 class TranslatedEvent:
@@ -42,15 +43,16 @@ class InfoBarTranslation:
 		self.pauseEnd = 0  # Don't try again before this time after a failure.
 
 	def install(self):
-		def getEvent(eventInfo):
+		@cached  # All converters of a skin ask for the same event.
+		def getTranslatedEvent(eventInfo):
 			return self.getEvent(eventInfo)
 
 		if self.originalGetEvent is None:
 			self.timer = eTimer()
 			self.timer.callback.append(self.translate)
 			self.originalGetEvent = EventInfo.getEvent
-			EventInfo.getEvent = getEvent
-			EventInfo.event = property(getEvent)
+			EventInfo.getEvent = getTranslatedEvent
+			EventInfo.event = property(getTranslatedEvent)
 			# Not for each step through the choices, but when the settings are saved.
 			config.plugins.translator.destination.addNotifier(self.refresh, initial_call=False, immediate_feedback=False)
 			config.plugins.translator.infobar.addNotifier(self.refresh, initial_call=False, immediate_feedback=False)
@@ -73,30 +75,34 @@ class InfoBarTranslation:
 	def getTitle(self, eventInfo, event):
 		from .translator import translator  # Not loaded while the setting is switched off.
 		result = None
-		title = event.getEventName()
 		self.navigation = eventInfo.navcore
 		ref = getattr(eventInfo, "_EventInfo__service", None)  # Set if it is not the current service.
 		if not isinstance(ref, eServiceReference):
 			ref = self.navigation.getCurrentlyPlayingServiceReference()
-		if title and event.getEventId() and ref:
+		if ref and event.getEventId() and event.getEventName():
 			dest = config.plugins.translator.destination.value
 			name = ServiceReference(ref).getServiceName()
 			uref = translator.makeUref(event.getEventId(), name, dest)
 			result = translator.cache.fetch(uref)[0]
 			if result is None and monotonic() >= self.pauseEnd:
-				descr = translator.joinDescription(title, event.getShortDescription(), event.getExtendedDescription())
-				if translator.isNeeded(name, f"{title}{descr}", dest):
-					if self.channel != (name, dest):
-						self.channel = (name, dest)
-						self.events.clear()
-					self.events[uref] = (uref, title, descr, event.getBeginTime(), event.getDuration())
-					if not self.busy and not self.timer.isActive():
-						self.timer.start(1500, True)
+				self.addEvent(translator, uref, name, dest, event)
 		return result
+
+	# Collect the events to translate until the timer ends.
+	def addEvent(self, translator, uref, name, dest, event):
+		title = event.getEventName()
+		descr = translator.joinDescription(title, event.getShortDescription(), event.getExtendedDescription())
+		if translator.isNeeded(name, f"{title}{descr}", dest):
+			if self.channel != (name, dest):
+				self.channel = (name, dest)
+				self.events.clear()
+			self.events[uref] = (uref, title, descr, event.getBeginTime(), event.getDuration())
+			if not self.busy and not self.timer.isActive():
+				self.timer.start(1500, True)
 
 	# Translate the events of the infobar and the following ones.
 	def translate(self):
-		from .translator import translator
+		from .translator import translator  # It is already loaded here, and in getUpcomingEvents().
 		if self.events and not self.busy:
 			(name, dest) = self.channel
 			events = [x for x in self.events.values() if translator.cache.fetch(x[0])[0] is None]

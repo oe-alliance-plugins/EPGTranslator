@@ -4,10 +4,10 @@ from time import localtime, strftime, time
 
 from enigma import eEPGCache, eServiceReference, iPlayableService, iServiceInformation
 
+from ServiceReference import ServiceReference
 from Components.ActionMap import HelpableActionMap
 from Components.config import config
 from Components.Label import Label
-from Components.Language import language
 from Components.ScrollLabel import ScrollLabel
 from Components.ServiceEventTracker import ServiceEventTracker
 from Components.Sources.StaticText import StaticText
@@ -17,11 +17,10 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.Setup import Setup
 from Screens.VirtualKeyBoard import VirtualKeyBoard
-from ServiceReference import ServiceReference
 
 from . import PLUGINPATH, PluginLanguageDomain, _, __version__
 from .plugin import LANGUAGES
-from .Skin import MySD  # The skin is for Full HD, enigma2 scales it.
+from .Skin import TranslatorSkin
 from .translator import EpgItem, translator
 
 
@@ -35,15 +34,14 @@ class TranslatorConfig(Setup):
 class TranslatorMain(Screen, HelpableScreen):
 	# What the screen is to show: the key of an event or a text. A translation that arrives for anything else is outdated.
 	# This is a class variable as enigma2 removes those of the instance when the screen is closed.
+	# For skinners: "from_lang", "to_lang", "timing", "u_title", "u_descr", "l_title", "l_descr". Without the original text there
+	# are no "to_lang" and "l_...", the translation is in "u_...".
 	wanted = None
-
-	# The help for languages without a translation in the plugin, from the translation service. It is kept for re-use.
-	helptext = {}
 
 	def __init__(self, session):
 		self.showsource = config.plugins.translator.showsource.value
-		size = MySD.tmyes if self.showsource == "yes" else MySD.tmno
-		self.skin = MySD.TranslatorMain_skin.replace("{size}", size).replace("{plug_loc}", PLUGINPATH.rstrip("/"))
+		size = TranslatorSkin.SIZE if self.showsource == "yes" else TranslatorSkin.SIZE_SINGLE
+		self.skin = TranslatorSkin.SKIN.replace("{size}", size).replace("{plugin}", PLUGINPATH.rstrip("/"))
 		Screen.__init__(self, session)
 		HelpableScreen.__init__(self)
 		self.hideflag = True
@@ -110,6 +108,8 @@ class TranslatorMain(Screen, HelpableScreen):
 
 	def forget(self):  # The screen is closed: ignore a translation that is still on its way.
 		self.wanted = None
+		translator.jobs.cancel(id(self))
+		translator.jobs.cancel((id(self), "prefetch"))
 
 	def serviceTuned(self):
 		self.setServiceTitle()
@@ -135,7 +135,7 @@ class TranslatorMain(Screen, HelpableScreen):
 	def translateText(self, text):
 		def done(result):
 			if self.wanted == key:
-				self.showTexts("", text, "", result[0] if result else translator.text.FAILED)
+				self.showTexts("", text, "", result[0] if result else translator.text.getFailedText())
 
 		text = (text or "").strip()
 		if text:
@@ -157,6 +157,16 @@ class TranslatorMain(Screen, HelpableScreen):
 			self["u_title"].setText(newTitle)
 			self["u_descr"].setText(newDescr)
 
+	# The start and the duration have their own field and are never translated. A recording may have no start.
+	def getTiming(self):
+		timing = []
+		if self.event[EpgItem.BEGIN]:
+			timing.append(strftime("%a %Y-%m-%d %H:%M", localtime(self.event[EpgItem.BEGIN])))
+		if self.event[EpgItem.DURATION]:
+			(hours, minutes) = divmod(self.event[EpgItem.DURATION] // 60, 60)
+			timing.append(f"{hours}h {minutes}m" if hours else f"{minutes}m")
+		return " - ".join(timing)
+
 	def translateEPG(self, title, descr):
 		def ready(results):
 			if self.wanted == uref:
@@ -165,21 +175,7 @@ class TranslatorMain(Screen, HelpableScreen):
 				if complete:
 					self.prefetch()
 
-		title = (title or "").strip()
-		descr = (descr or "").strip()
-		if not title and not descr:  # No EPG for this channel.
-			self.wanted = None
-			self["timing"].setText("")
-			self.showTexts("", "", "", _("Press red button to refresh EPG"))
-			return
-		# The start and the duration have their own field and are never translated. A recording may have no start.
-		begin = duration = ""
-		if self.event[EpgItem.BEGIN]:
-			begin = strftime("%a %Y-%m-%d %H:%M", localtime(self.event[EpgItem.BEGIN]))
-		if self.event[EpgItem.DURATION]:
-			(hours, minutes) = divmod(self.event[EpgItem.DURATION] // 60, 60)
-			duration = f"{hours}h {minutes}m" if hours else f"{minutes}m"
-		self["timing"].setText(" - ".join(x for x in (begin, duration) if x))
+		self["timing"].setText(self.getTiming())
 		name = self.event[EpgItem.NAME]
 		channel = "" if self.inPlayBack else name  # The name of a recording is its title.
 		self.wanted = uref = translator.makeUref(self.event[EpgItem.ID], name)
@@ -261,12 +257,18 @@ class TranslatorMain(Screen, HelpableScreen):
 		return tuple(recording)
 
 	def showEPG(self):
+		title = descr = ""
 		if self.list:
 			self.event = self.list[self.count]
 			(title, short, extended) = self.event[EpgItem.TITLE:EpgItem.EXTENDED + 1]
-			self.translateEPG(title, translator.joinDescription(title, short, extended))
-		else:
-			self.translateEPG("", "")
+			descr = translator.joinDescription(title, short, extended).strip()
+			title = (title or "").strip()
+		if title or descr:
+			self.translateEPG(title, descr)
+		else:  # No EPG for this channel.
+			self.wanted = None
+			self["timing"].setText("")
+			self.showTexts("", "", "", _("Press red button to refresh EPG"))
 
 	def leftUp(self):
 		self.count = max(self.count - 1, 0)
@@ -295,34 +297,8 @@ class TranslatorMain(Screen, HelpableScreen):
 			InfoBar.instance.zapDown()
 
 	def showInfo(self):
-		def done(result):
-			if result and result[1]:
-				self.helptext[guiLanguage] = result[0]
-				self.openInfo(result[0])
-			else:
-				self.openInfo(text)
-
-		text = _("""Inside Plugin:
-Left <-> Right : <-> +- EPG Event
-Ok : enter text to translate
-Bouquet : +- Zap
-Menu : Setup
-Blue: Hide screen
-Yellow: Clear cache
-Red: Refresh EPG
-Back: Toggle primary/alternate language""")
-		guiLanguage = language.getActiveLanguage().split("_")[0]
-		if guiLanguage == "en" or not text.startswith("Inside Plugin:"):
-			self.openInfo(text)
-		elif guiLanguage in self.helptext:
-			self.openInfo(self.helptext[guiLanguage])
-		else:  # The plugin has no translation, so get it from the translation service.
-			translator.jobs.add("help", guiLanguage, lambda: translator.text.translateText(text, "en", guiLanguage), done)
-
-	def openInfo(self, text):
-		if getattr(self, "execing", False):  # Not closed or below another screen by now.
-			text = _("EPG Translator version: ") + __version__ + "\n\n" + text
-			self.session.open(MessageBox, text, MessageBox.TYPE_INFO, close_on_any_key=True)
+		from .about import TranslatorAbout  # Only loaded when it is opened.
+		self.session.open(TranslatorAbout)
 
 	def toggle_trans(self):
 		translator.toggleDestination()
@@ -339,7 +315,7 @@ Back: Toggle primary/alternate language""")
 		try:
 			with open("/proc/stb/video/alpha", "w") as f:
 				for step in range(41):
-					f.write("%i" % (config.av.osd_alpha.value * (40 - step if self.hideflag else step) / 40))
+					f.write(f"{config.av.osd_alpha.value * (40 - step if self.hideflag else step) // 40}")
 					f.flush()  # Each step is a change of the transparency.
 		except (OSError, AttributeError, KeyError):  # No alpha control in this box or image.
 			if self.hideflag:
@@ -352,7 +328,7 @@ Back: Toggle primary/alternate language""")
 		if self.hideflag is False:
 			try:
 				with open("/proc/stb/video/alpha", "w") as f:
-					f.write("%i" % config.av.osd_alpha.value)
+					f.write(f"{config.av.osd_alpha.value}")
 			except (OSError, AttributeError, KeyError):
 				pass
 		self.close(reopen)

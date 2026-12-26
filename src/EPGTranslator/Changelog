@@ -117,3 +117,11 @@ Fixes, mostly to fix the display of Arabic translations.
 
  o Only the settings and the menu entries are loaded when Enigma2 starts,
    the screens and the translator when they are used.
+
+ o New information screen (Green or Info in the main screen) with the keys,
+   the translation services in use, the caches and the contributors.
+
+ o New plugin picture. The colour keys of the main screen are shown in
+   the order red, green, yellow and blue.
+
+ o The infobar asks for its translated titles only once per update.

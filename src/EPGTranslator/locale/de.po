@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:28+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2021-02-17 00:23+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr "%s (pausiert)"
+
+msgid "...unable to translate"
+msgstr "... Übersetzung nicht möglich"
+
+msgid "About EPG Translator"
+msgstr "Über EPG Translator"
 
 msgid "Access plugin setup"
 msgstr "Plugin-Einstellungen öffnen"
@@ -37,6 +47,10 @@ msgstr "Zweite Sprache, in die der Ausgangstext übersetzt werden kann."
 
 msgid "Arabic"
 msgstr "Arabisch"
+
+#, python-format
+msgid "Authors: %s"
+msgstr "Autoren: %s"
 
 msgid "Azerbaijani"
 msgstr "Aserbaidschanisch"
@@ -68,11 +82,25 @@ msgstr "Katalanisch"
 msgid "Cebuano"
 msgstr "Cebuano"
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr "Sender mit bekannter Sprache: %d"
+
 msgid "Clear cache"
 msgstr "Cache leeren"
 
+msgid "Close"
+msgstr "Schließen"
+
 msgid "Close plugin"
 msgstr "Plugin schließen"
+
+msgid "Close the screen"
+msgstr "Bildschirm schließen"
+
+#, python-format
+msgid "Contributors: %s"
+msgstr "Mitwirkende: %s"
 
 msgid "Croatian"
 msgstr "Kroatisch"
@@ -109,9 +137,6 @@ msgstr "EPG-Übersetzer - Einstellungen"
 
 msgid "EPG Translator Setup - "
 msgstr "EPG-Übersetzer - "
-
-msgid "EPG Translator version: "
-msgstr "EPG-Übersetzer Version: "
 
 msgid "English"
 msgstr "Englisch"
@@ -193,6 +218,10 @@ msgstr "Javanisch"
 
 msgid "Latvian"
 msgstr "Lettisch"
+
+#, python-format
+msgid "License: %s, source code: %s"
+msgstr "Lizenz: %s, Quellcode: %s"
 
 msgid "Lithuanian"
 msgstr "Litauisch"
@@ -341,8 +370,16 @@ msgstr "Wird übersetzt..."
 msgid "Translation error"
 msgstr "Übersetzungsfehler"
 
+#, python-format
+msgid "Translation services: %s"
+msgstr "Übersetzungsdienste: %s"
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
 msgstr "Übersetzungen werden zwischengespeichert, damit sie nicht unnötig wiederholt werden. Hier wird eingestellt, nach wie vielen Stunden sie gelöscht werden. Bei '0' werden sie gelöscht, sobald die Sendung vorbei ist."
+
+#, python-format
+msgid "Translations in the cache: %d"
+msgstr "Übersetzungen im Cache: %d"
 
 msgid "Turkish"
 msgstr "Türkisch"

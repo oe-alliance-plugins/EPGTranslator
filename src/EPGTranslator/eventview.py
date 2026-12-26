@@ -53,7 +53,10 @@ class EventViewTranslation:
 		self.setEvent(self.event)
 
 	def forget(self):  # The screen is closed: ignore a translation that is still on its way.
-		self.EPGTr_wanted = None
+		if self.EPGTr_wanted is not None:
+			from .translator import translator  # It is already loaded in this case.
+			translator.jobs.cancel(id(self))
+			self.EPGTr_wanted = None
 
 	def setEvent(self, event):
 		def ready(results):
@@ -65,7 +68,6 @@ class EventViewTranslation:
 		self.EPGTr_skipped = False
 		if self.EPGTr_translating and event is not None and hasattr(event, "getEventName"):
 			from .translator import translator  # Not loaded before something is translated.
-			# A recording has a valid ID and name too.
 			name = self.currentService.getServiceName()
 			uref = translator.makeUref(event.getEventId(), name)
 			(newTitle, newDescr) = translator.cache.fetch(uref)
@@ -89,7 +91,7 @@ class EventViewTranslation:
 	#   epg_eventname           title                   OpenViX
 	#   summary_description     description             OpenViX
 	def show(self, title, descr):
-		from .translator import translator
+		from .translator import translator  # It is already loaded here.
 		separator = "\n\n"
 		rightToLeft = translator.text.RIGHT_TO_LEFT
 		if (translator.dest in rightToLeft) != (config.plugins.translator.source.value in rightToLeft):

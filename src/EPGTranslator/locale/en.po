@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:28+0100\n"
+"POT-Creation-Date: 2026-12-26 14:58+0100\n"
 "PO-Revision-Date: 2021-02-17 00:23+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "%s (paused)"
+msgstr ""
+
+msgid "...unable to translate"
+msgstr ""
+
+msgid "About EPG Translator"
+msgstr ""
 
 msgid "Access plugin setup"
 msgstr ""
@@ -38,6 +48,10 @@ msgstr ""
 
 msgid "Arabic"
 msgstr "Arabic"
+
+#, python-format
+msgid "Authors: %s"
+msgstr ""
 
 msgid "Azerbaijani"
 msgstr "Azerbaijani"
@@ -69,10 +83,24 @@ msgstr "Catalan"
 msgid "Cebuano"
 msgstr "Cebuano"
 
+#, python-format
+msgid "Channels with a known language: %d"
+msgstr ""
+
 msgid "Clear cache"
 msgstr "Clear cache"
 
+msgid "Close"
+msgstr ""
+
 msgid "Close plugin"
+msgstr ""
+
+msgid "Close the screen"
+msgstr ""
+
+#, python-format
+msgid "Contributors: %s"
 msgstr ""
 
 msgid "Croatian"
@@ -109,9 +137,6 @@ msgid "EPG Translator Setup"
 msgstr ""
 
 msgid "EPG Translator Setup - "
-msgstr ""
-
-msgid "EPG Translator version: "
 msgstr ""
 
 msgid "English"
@@ -185,6 +210,10 @@ msgstr "Javanese"
 
 msgid "Latvian"
 msgstr "Latvian"
+
+#, python-format
+msgid "License: %s, source code: %s"
+msgstr ""
 
 msgid "Lithuanian"
 msgstr "Lithuanian"
@@ -338,7 +367,15 @@ msgstr ""
 msgid "Translation error"
 msgstr "Translate text"
 
+#, python-format
+msgid "Translation services: %s"
+msgstr ""
+
 msgid "Translations are cached to avoid unnecessary re-translation. This is the number of hours the translation will survive in the cache before deletion. Select '0' for the cache entry to expire once the program has completed."
+msgstr ""
+
+#, python-format
+msgid "Translations in the cache: %d"
 msgstr ""
 
 msgid "Turkish"
